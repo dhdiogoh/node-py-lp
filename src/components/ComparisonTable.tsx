@@ -1,61 +1,61 @@
-import { Check, X, AlertTriangle } from 'lucide-react';
+import { Link, Zap, Rocket } from 'lucide-react';
 
 const ComparisonTable = () => {
   const features = [
     {
       name: 'Automação Visual',
-      fluxflow: { status: 'check', text: '✅ Interface drag-and-drop' },
-      zapier: { status: 'check', text: '✅ Sim' },
-      n8n: { status: 'check', text: '✅ Sim' },
-      powerAutomate: { status: 'check', text: '✅ Sim' }
+      fluxflow: { icon: '🎯', text: 'Interface drag-and-drop intuitiva' },
+      zapier: { icon: '🔗', text: 'Integra com Zapier para expandir automações' },
+      n8n: { icon: '⚡', text: 'Potencializa n8n com Python nativo' },
+      powerAutomate: { icon: '🚀', text: 'Trabalha junto com Power Automate' }
     },
     {
       name: 'Suporte Python',
-      fluxflow: { status: 'check', text: '✅ Foco total Python + IA' },
-      zapier: { status: 'x', text: '❌ Limitado' },
-      n8n: { status: 'x', text: '❌ Básico' },
-      powerAutomate: { status: 'x', text: '❌ Não' }
-    },
-    {
-      name: 'Preço Mensal',
-      fluxflow: { status: 'check', text: '🎉 Gratuito' },
-      zapier: { status: 'warning', text: '$19.99/mês' },
-      n8n: { status: 'warning', text: '$50/mês' },
-      powerAutomate: { status: 'warning', text: '$15/mês' }
+      fluxflow: { icon: '🐍', text: 'Foco total Python + IA integrada' },
+      zapier: { icon: '🔗', text: 'Conecta Python com milhares de apps' },
+      n8n: { icon: '⚡', text: 'Complementa n8n com código avançado' },
+      powerAutomate: { icon: '🚀', text: 'Adiciona Python aos fluxos corporativos' }
     },
     {
       name: 'Código Python Nativo',
-      fluxflow: { status: 'check', text: '✅ Ilimitado com IA' },
-      zapier: { status: 'x', text: '❌ Não suporta' },
-      n8n: { status: 'x', text: '❌ Limitado' },
-      powerAutomate: { status: 'x', text: '❌ Não suporta' }
+      fluxflow: { icon: '🤖', text: 'IA gera código Python automaticamente' },
+      zapier: { icon: '🔗', text: 'Envia dados Python para Zapier facilmente' },
+      n8n: { icon: '⚡', text: 'Exporta código Python para n8n workflows' },
+      powerAutomate: { icon: '🚀', text: 'Integra Python com Office 365' }
     },
     {
       name: 'IA/Machine Learning',
-      fluxflow: { status: 'check', text: '✅ IA integrada nativamente' },
-      zapier: { status: 'warning', text: '⚠️ Integrações limitadas' },
-      n8n: { status: 'warning', text: '⚠️ Via APIs externas' },
-      powerAutomate: { status: 'warning', text: '⚠️ AI Builder básico' }
+      fluxflow: { icon: '🧠', text: 'IA integrada para gerar automações' },
+      zapier: { icon: '🔗', text: 'Potencializa Zapier com IA personalizada' },
+      n8n: { icon: '⚡', text: 'Adiciona IA avançada aos workflows n8n' },
+      powerAutomate: { icon: '🚀', text: 'Complementa AI Builder com Python IA' }
+    },
+    {
+      name: 'Integrações Empresariais',
+      fluxflow: { icon: '🌐', text: 'APIs REST nativas e webhooks' },
+      zapier: { icon: '🔗', text: 'Conecta via Zapier com 5000+ apps' },
+      n8n: { icon: '⚡', text: 'Sincroniza dados entre FluxFlow e n8n' },
+      powerAutomate: { icon: '🚀', text: 'Integração direta com Microsoft 365' }
     },
     {
       name: 'Suporte Dedicado BR',
-      fluxflow: { status: 'check', text: '✅ Discord ativo em português' },
-      zapier: { status: 'warning', text: '⚠️ Comunidade global' },
-      n8n: { status: 'warning', text: '⚠️ Comunidade global' },
-      powerAutomate: { status: 'warning', text: '⚠️ Suporte Microsoft' }
+      fluxflow: { icon: '🇧🇷', text: 'Discord ativo em português 24/7' },
+      zapier: { icon: '🔗', text: 'Tutorials FluxFlow + Zapier em português' },
+      n8n: { icon: '⚡', text: 'Guias de integração FluxFlow + n8n BR' },
+      powerAutomate: { icon: '🚀', text: 'Suporte corporativo Brasil + Microsoft' }
     }
   ];
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'check':
-        return <Check className="w-5 h-5 text-success" />;
-      case 'x':
-        return <X className="w-5 h-5 text-destructive" />;
-      case 'warning':
-        return <AlertTriangle className="w-5 h-5 text-warning" />;
+  const getIntegrationIcon = (iconType: string) => {
+    switch (iconType) {
+      case '🔗':
+        return <Link className="w-5 h-5 text-primary" />;
+      case '⚡':
+        return <Zap className="w-5 h-5 text-accent" />;
+      case '🚀':
+        return <Rocket className="w-5 h-5 text-success" />;
       default:
-        return null;
+        return <span className="text-lg">{iconType}</span>;
     }
   };
 
@@ -63,9 +63,9 @@ const ComparisonTable = () => {
     <section className="py-20 bg-surface">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-section mb-6">Por Que FluxFlow?</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Compare nossos recursos com outras soluções do mercado
+          <h2 className="text-section mb-6">FluxFlow + Suas Ferramentas Favoritas</h2>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Não substituímos suas ferramentas. Potencializamos elas! Veja como FluxFlow se integra e complementa as principais plataformas de automação
           </p>
         </div>
 
@@ -117,25 +117,25 @@ const ComparisonTable = () => {
                       </td>
                       <td className="px-6 py-4 text-center">
                         <div className="flex items-center justify-center space-x-2">
-                          {getStatusIcon(feature.fluxflow.status)}
+                          {getIntegrationIcon(feature.fluxflow.icon)}
                           <span className="text-sm font-medium">{feature.fluxflow.text}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center">
                         <div className="flex items-center justify-center space-x-2">
-                          {getStatusIcon(feature.zapier.status)}
+                          {getIntegrationIcon(feature.zapier.icon)}
                           <span className="text-sm text-muted-foreground">{feature.zapier.text}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center">
                         <div className="flex items-center justify-center space-x-2">
-                          {getStatusIcon(feature.n8n.status)}
+                          {getIntegrationIcon(feature.n8n.icon)}
                           <span className="text-sm text-muted-foreground">{feature.n8n.text}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center">
                         <div className="flex items-center justify-center space-x-2">
-                          {getStatusIcon(feature.powerAutomate.status)}
+                          {getIntegrationIcon(feature.powerAutomate.icon)}
                           <span className="text-sm text-muted-foreground">{feature.powerAutomate.text}</span>
                         </div>
                       </td>
@@ -147,6 +147,11 @@ const ComparisonTable = () => {
           </div>
 
           <div className="text-center mt-8">
+            <div className="mb-4">
+              <p className="text-lg text-muted-foreground mb-4">
+                👉 Use FluxFlow junto com suas ferramentas favoritas e leve suas automações para outro nível.
+              </p>
+            </div>
             <a
               href="https://app.fluxflow.com.br/auth/cadastro"
               target="_blank"
