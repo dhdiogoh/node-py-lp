@@ -100,12 +100,6 @@
            relative overflow-hidden;
   }
   
-  .btn-hero::before {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-r from-white/20 to-transparent 
-           translate-x-[-100%] hover:translate-x-[100%] transition-transform duration-700;
-  }
-  
   .btn-secondary {
     @apply bg-card border border-border text-card-foreground
            hover:bg-surface hover:border-primary/20 hover:shadow-md
@@ -121,7 +115,7 @@
   .card-feature {
     @apply bg-gradient-to-br from-card to-surface border border-border rounded-2xl p-8
            hover:-translate-y-1 hover:shadow-xl hover:border-primary/20
-           transition-all duration-300 group;
+           transition-all duration-300;
   }
   
   .card-glass {
@@ -139,7 +133,7 @@
   }
   
   .text-section {
-    @apply text-3xl md:text-4xl font-bold text-text-primary;
+    @apply text-3xl md:text-4xl font-bold text-foreground;
   }
   
   /* Code styling */
@@ -184,6 +178,20 @@
     border-radius: 50%;
     animation: float 6s ease-in-out infinite;
   }
+  
+  /* Button shine effect */
+  .btn-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.7s;
+  }
+  
+  .btn-hero:hover::before {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes fadeIn {
@@ -215,14 +223,4 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.2; }
   50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
 }
