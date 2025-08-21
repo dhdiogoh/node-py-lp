@@ -34,19 +34,19 @@ const Index = () => {
         <div ref={particlesRef} className="particles absolute inset-0"></div>
         
         {/* Content */}
-        <div className="relative container mx-auto px-6 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+        <div className="relative container mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[70vh] sm:min-h-[80vh]">
             {/* Left Content */}
-            <div className="space-y-8 animate-fade-in">
+            <div className="space-y-6 sm:space-y-8 animate-fade-in text-center lg:text-left">
               {/* Status Badge */}
-              <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 w-fit">
+              <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 sm:px-4 py-2 w-fit mx-auto lg:mx-0">
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse-glow"></div>
-                <span className="text-white text-sm font-medium">IA FluxFlow Online</span>
+                <span className="text-white text-xs sm:text-sm font-medium">IA FluxFlow Online</span>
               </div>
 
               {/* Main Title */}
-              <div className="space-y-6">
-                <h1 className="text-hero text-white leading-tight">
+              <div className="space-y-4 sm:space-y-6">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
                   Crie Automações{' '}
                   <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
                     IA
@@ -56,7 +56,7 @@ const Index = () => {
                     Visualmente
                   </span>
                 </h1>
-                <p className="text-xl text-blue-100 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg lg:text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                   FluxFlow combina o poder do Python com Inteligência Artificial para criar 
                   automações que pensam, aprendem e evoluem. A IA escreve código, otimiza 
                   processos e integra qualquer sistema automaticamente.
@@ -64,7 +64,7 @@ const Index = () => {
               </div>
 
               {/* Features Pills */}
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3">
                 {[
                   { icon: Bot, text: 'IA Gera Código' },
                   { icon: Rocket, text: 'Deploy Automático' },
@@ -72,31 +72,31 @@ const Index = () => {
                 ].map((feature, index) => (
                   <div
                     key={index}
-                    className="flex items-center space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg px-4 py-2"
+                    className="flex items-center space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg px-3 sm:px-4 py-2"
                   >
-                    <feature.icon className="w-4 h-4 text-cyan-400" />
-                    <span className="text-white text-sm font-medium">{feature.text}</span>
+                    <feature.icon className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" />
+                    <span className="text-white text-xs sm:text-sm font-medium">{feature.text}</span>
                   </div>
                 ))}
               </div>
 
               {/* CTA Button */}
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <a
                   href="https://app.fluxflow.com.br/auth/cadastro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-hero inline-flex items-center space-x-3 text-lg animate-pulse-glow group"
+                  className="btn-hero inline-flex items-center justify-center space-x-3 text-base sm:text-lg animate-pulse-glow group px-6 sm:px-8 py-3 sm:py-4"
                 >
                   <span>Começar com IA Gratuita</span>
                   <span className="animate-bounce-gentle">🔥</span>
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
             </div>
 
             {/* Right Content - Interactive IDE */}
-            <div className="animate-slide-up">
+            <div className="animate-slide-up order-first lg:order-last">
               <InteractiveIDE />
             </div>
           </div>
@@ -104,16 +104,16 @@ const Index = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-section mb-6">Recursos Poderosos</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+      <section className="py-16 sm:py-20 bg-background">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12 sm:mb-16 animate-fade-in">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 sm:mb-6">Recursos Poderosos</h2>
+            <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto">
               Descubra como o FluxFlow pode revolucionar sua forma de trabalhar
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
                 icon: Code,
@@ -158,10 +158,10 @@ const Index = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${feature.gradient} mb-4`}>
-                  <feature.icon className="w-6 h-6 text-white" />
+                  <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-3">{feature.title}</h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -172,11 +172,11 @@ const Index = () => {
       <ComparisonTable />
 
       {/* Pricing Section */}
-      <section className="py-20 bg-gradient-to-r from-primary/5 to-accent/5">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-section mb-6">Acesso Gratuito</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+      <section className="py-16 sm:py-20 bg-gradient-to-r from-primary/5 to-accent/5">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 sm:mb-6">Acesso Gratuito</h2>
+            <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto">
               Aproveite todos os recursos do FluxFlow gratuitamente durante nossa fase inicial
             </p>
           </div>
@@ -191,11 +191,11 @@ const Index = () => {
                 </div>
                 
                 <div className="mb-6">
-                  <div className="text-5xl font-bold text-foreground mb-2">R$ 0</div>
+                  <div className="text-4xl sm:text-5xl font-bold text-foreground mb-2">R$ 0</div>
                   <div className="text-muted-foreground">para sempre</div>
                 </div>
 
-                <div className="space-y-4 mb-8 text-left">
+                <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8 text-left">
                   {[
                     'Fluxos Python + IA ilimitados',
                     'Publicação como APIs/Webhooks',
@@ -207,10 +207,10 @@ const Index = () => {
                     'Sem limitações de execução'
                   ].map((feature, index) => (
                     <div key={index} className="flex items-center space-x-3">
-                      <div className="w-5 h-5 bg-success rounded-full flex items-center justify-center">
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 bg-success rounded-full flex items-center justify-center flex-shrink-0">
                         <div className="w-2 h-2 bg-white rounded-full"></div>
                       </div>
-                      <span className="text-foreground">{feature}</span>
+                      <span className="text-sm sm:text-base text-foreground">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -219,19 +219,19 @@ const Index = () => {
                   href="https://app.fluxflow.com.br/auth/cadastro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-hero w-full justify-center mb-4"
+                  className="btn-hero w-full justify-center mb-4 text-sm sm:text-base"
                 >
                   Começar Gratuitamente
                 </a>
                 
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   🎉 Sem cartão de crédito necessário
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 p-6 bg-card rounded-xl border border-border">
-              <p className="text-muted-foreground text-sm leading-relaxed">
+            <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-card rounded-xl border border-border">
+              <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                 Estamos em fase de desenvolvimento e queremos que você experimente todos os recursos 
                 do FluxFlow sem qualquer custo. Sua experiência e feedback são fundamentais para 
                 aperfeiçoarmos a plataforma.
@@ -242,13 +242,13 @@ const Index = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-hero">
-        <div className="container mx-auto px-6 text-center">
-          <div className="max-w-3xl mx-auto space-y-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
+      <section className="py-16 sm:py-20 bg-gradient-hero">
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
               Pronto para Revolucionar suas Automações?
             </h2>
-            <p className="text-xl text-blue-100">
+            <p className="text-base sm:text-xl text-blue-100">
               Junte-se a milhares de desenvolvedores que já descobriram o poder do Python + IA visual
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -256,7 +256,7 @@ const Index = () => {
                 href="https://app.fluxflow.com.br/auth/cadastro"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-hero text-lg"
+                className="btn-hero text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
               >
                 Começar Agora - É Grátis
               </a>
