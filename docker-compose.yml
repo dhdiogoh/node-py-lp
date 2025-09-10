@@ -1,0 +1,29 @@
+# Docker Compose para NodePY Frontend
+version: '3.8'
+
+services:
+  nodepy-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nodepy-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_BASE_URL=http://200.247.18.122:3000
+      - VITE_API_BASE_URL=http://200.247.18.122:3000
+      - VITE_LOGIN_URL=http://200.247.18.122:5000/login
+    networks:
+      - nodepy-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  nodepy-network:
+    driver: bridge

@@ -1,5 +1,6 @@
 import { Brain, Code, Zap, ArrowRight, CheckCircle, Lightbulb } from 'lucide-react';
 import InteractiveIDE from '@/components/InteractiveIDE';
+import { config } from '@/config/environment';
 
 const PythonAutomation = () => {
   return (
@@ -282,7 +283,7 @@ return {
               Start for free and discover how Python can supercharge your automations
             </p>
             <a
-              href="https://app.nodepy.com.br/auth/cadastro"
+              href={config.AUTH.REGISTER}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-hero text-lg mt-8 inline-block"

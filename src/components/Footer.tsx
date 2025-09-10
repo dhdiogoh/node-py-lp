@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Zap, MessageCircle } from 'lucide-react';
+import { config } from '@/config/environment';
 
 const Footer = () => {
   return (
@@ -90,7 +91,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://app.nodepy.com.br/auth/login"
+                  href={config.AUTH.LOGIN}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-foreground transition-colors text-sm"

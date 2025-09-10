@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Zap, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { config } from '@/config/environment';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -110,13 +111,13 @@ const Header = () => {
               className="text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-300" 
               asChild
             >
-              <a href="https://app.nodepy.com.br/auth/login" target="_blank" rel="noopener noreferrer">
+              <a href={config.AUTH.LOGIN} target="_blank" rel="noopener noreferrer">
                 {t('nav.login')}
               </a>
             </Button>
             <Button className="btn-hero group relative overflow-hidden" asChild>
               <a 
-                href="https://app.nodepy.com.br/auth/cadastro" 
+                href={config.AUTH.REGISTER} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center space-x-2"
@@ -179,7 +180,7 @@ const Header = () => {
                   asChild
                 >
                   <a 
-                    href="https://app.nodepy.com.br/auth/login" 
+                    href={config.AUTH.LOGIN} 
                     target="_blank" 
                     rel="noopener noreferrer"
                     onClick={() => setIsOpen(false)}
@@ -189,7 +190,7 @@ const Header = () => {
                 </Button>
                 <Button className="btn-hero justify-center group" asChild>
                   <a 
-                    href="https://app.nodepy.com.br/auth/cadastro" 
+                    href={config.AUTH.REGISTER} 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="flex items-center space-x-2"

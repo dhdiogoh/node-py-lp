@@ -1,4 +1,5 @@
 import { Zap, CheckCircle, HelpCircle, Heart, Users, Lightbulb } from 'lucide-react';
+import { config } from '@/config/environment';
 
 const Pricing = () => {
   return (
@@ -55,7 +56,7 @@ const Pricing = () => {
               </div>
 
               <a
-                href="https://app.nodepy.com.br/auth/cadastro"
+                href={config.AUTH.REGISTER}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-hero text-lg"
@@ -164,7 +165,7 @@ const Pricing = () => {
               Join thousands of developers who are already automating with NodePY
             </p>
             <a
-              href="https://app.nodepy.com.br/auth/cadastro"
+              href={config.AUTH.REGISTER}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-hero text-lg mt-8 inline-block"

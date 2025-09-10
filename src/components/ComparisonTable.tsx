@@ -1,4 +1,5 @@
 import { Link, Zap, Rocket } from 'lucide-react';
+import { config } from '@/config/environment';
 
 const ComparisonTable = () => {
   const features = [
@@ -195,7 +196,7 @@ const ComparisonTable = () => {
               Start using NodePY today and see how it complements and enhances your existing tools
             </p>
             <a
-              href="https://app.nodepy.com.br/auth/cadastro"
+              href={config.AUTH.REGISTER}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-3 bg-white text-primary font-semibold px-8 py-4 rounded-xl text-lg hover:scale-105 transition-all duration-300"

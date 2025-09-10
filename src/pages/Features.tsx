@@ -1,5 +1,6 @@
 import { Code, Zap, Webhook, Clock, Users, BarChart3, Smartphone, Database, Mail, Bot } from 'lucide-react';
 import ComparisonTable from '@/components/ComparisonTable';
+import { config } from '@/config/environment';
 
 const Features = () => {
   return (
@@ -254,7 +255,7 @@ const Features = () => {
               Start automating with powerful Python tools.
             </p>
             <a
-              href="https://app.nodepy.com.br/auth/cadastro"
+              href={config.AUTH.REGISTER}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-hero text-lg mt-8 inline-block"
