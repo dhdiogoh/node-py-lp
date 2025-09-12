@@ -1,216 +1,215 @@
-import { Brain, Code, Zap, ArrowRight, CheckCircle, Lightbulb } from 'lucide-react';
-import InteractiveIDE from '@/components/InteractiveIDE';
+import { Target, Code, Zap, ArrowRight, CheckCircle, Monitor, Bug, Rocket } from 'lucide-react';
 import { config } from '@/config/environment';
 
 const PythonAutomation = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-hero overflow-hidden overflow-x-prevent">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-hero overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center overflow-hidden">
-            <div className="space-y-4 sm:space-y-6 lg:space-y-8 text-center lg:text-left order-2 lg:order-1 w-full max-w-full">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight">
-                Supercharge your{' '}
-                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                  n8n
-                </span>{' '}
-                with Python
-              </h1>
-              <p className="text-sm sm:text-base lg:text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                The most robust Python IDE for automation. Execute advanced code, process complex data 
-                and extend n8n capabilities with powerful Python libraries.
-              </p>
+            {/* Left Content */}
+            <div className="space-y-4 sm:space-y-6 lg:space-y-8 animate-fade-in text-center lg:text-left order-2 lg:order-1">
+              {/* Status Badge */}
               <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 sm:px-4 py-2 w-fit mx-auto lg:mx-0">
-                <Brain className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" />
-                <span className="text-white text-xs sm:text-sm font-medium">HTTP Request → NodePY → Result</span>
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse-glow"></div>
+                <span className="text-white text-xs sm:text-sm font-medium">Debugging Mode Active</span>
+              </div>
+
+              {/* Main Title */}
+              <div className="space-y-3 sm:space-y-4 lg:space-y-6">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight font-mono">
+                  Debug Your{' '}
+                  <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                    Automations
+                  </span>{' '}
+                  Like a{' '}
+                  <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Pro
+                  </span>
+                </h1>
+                <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  See exactly what's happening in your n8n and Zapier workflows. Real-time debugging, 
+                  smart monitoring, and performance optimization built for modern automation developers.
+                </p>
+              </div>
+
+              {/* Features Pills */}
+              <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3">
+                {[
+                  { icon: Bug, text: 'Live Debugging' },
+                  { icon: Monitor, text: 'Smart Monitoring' },
+                  { icon: Rocket, text: 'Performance Boost' }
+                ].map((feature, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center space-x-1 sm:space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg px-2 sm:px-3 lg:px-4 py-2"
+                  >
+                    <feature.icon className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400 flex-shrink-0" />
+                    <span className="text-white text-xs sm:text-sm font-medium">{feature.text}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA Button */}
+              <div className="pt-2 sm:pt-4">
+                <a
+                  href={config.AUTH.REGISTER}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-hero btn-cta inline-flex items-center justify-center space-x-2 sm:space-x-3 text-sm sm:text-base lg:text-lg group px-4 sm:px-6 lg:px-8 py-3 sm:py-4 w-full sm:w-auto font-mono"
+                >
+                  <span>Start Debugging</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
               </div>
             </div>
+
+            {/* Right Content - Debug Console */}
             <div className="animate-slide-up order-1 lg:order-2 w-full max-w-full overflow-hidden">
-              <div className="w-full max-w-full">
-                <InteractiveIDE />
+              <div className="bg-slate-900 rounded-2xl border border-slate-700 p-6 shadow-2xl">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  </div>
+                  <span className="text-slate-400 text-sm font-mono">NodePY Debug Console</span>
+                </div>
+                
+                <div className="font-mono text-sm">
+                  <div className="text-green-400 mb-4">🚀 Automation Workflow Debug Session</div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                      <span className="text-green-300">Step 1: Webhook received</span>
+                      <span className="text-slate-400">0.1s</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                      <span className="text-blue-300">Step 2: Data validation</span>
+                      <span className="text-slate-400">0.05s</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                      <span className="text-yellow-300">Step 3: Processing...</span>
+                    </div>
+                    <div className="ml-4 text-slate-400">
+                      <div>📊 Breakpoint triggered</div>
+                      <div className="ml-2 text-blue-300">Variables:</div>
+                      <div className="ml-4 text-slate-300">→ user_id: 12345</div>
+                      <div className="ml-4 text-slate-300">→ status: "active"</div>
+                      <div className="ml-4 text-slate-300">→ data: {"{"}"email": "user@example.com"{"}"}</div>
+                    </div>
+                    <div className="flex items-center space-x-2 mt-3">
+                      <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                      <span className="text-purple-300">💡 Optimization suggestion:</span>
+                    </div>
+                    <div className="ml-4 text-slate-400 text-xs">
+                      Cache this API call to improve performance by 40%
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-20 bg-background">
+      {/* Debug Features */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-section mb-6">How to Integrate with n8n</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 font-mono">
+              Professional Debugging Tools
+            </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Connect your n8n workflow with NodePY using HTTP Request Node
+              Everything you need to understand, debug, and optimize your automation workflows
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8">
             {[
               {
-                number: '1',
-                title: 'HTTP Request in n8n',
-                description: 'Set up an HTTP Request Node in your workflow to send data to NodePY',
-                icon: Lightbulb,
-                color: 'from-blue-500 to-purple-600'
+                icon: Bug,
+                title: 'Real-time Debugging',
+                description: 'Set breakpoints, inspect variables, and watch your automation execute step by step',
+                features: ['Interactive breakpoints', 'Variable inspection', 'Step-by-step execution', 'Error catching']
               },
               {
-                number: '2',
-                title: 'Process with Python',
-                description: 'NodePY receives data and processes it with pandas, requests, numpy and +200 libraries',
-                icon: Brain,
-                color: 'from-purple-500 to-pink-600'
+                icon: Monitor,
+                title: 'Smart Monitoring',
+                description: 'Track performance, success rates, and resource usage across all your workflows',
+                features: ['Performance metrics', 'Success rate tracking', 'Resource monitoring', 'Alert system']
               },
               {
-                number: '3',
-                title: 'Return Results',
-                description: 'Processed data returns to n8n to continue the enriched workflow',
-                icon: Zap,
-                color: 'from-pink-500 to-red-600'
+                icon: Rocket,
+                title: 'Auto Optimization',
+                description: 'Get AI-powered suggestions to make your automations faster and more reliable',
+                features: ['Performance analysis', 'Bottleneck detection', 'Code suggestions', 'Best practices']
               }
-            ].map((step, index) => (
-              <div key={index} className="relative">
-                <div className="card-feature text-center">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${step.color} rounded-full flex items-center justify-center mx-auto mb-6`}>
-                    <span className="text-2xl font-bold text-white">{step.number}</span>
-                  </div>
-                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${step.color} mb-4`}>
-                    <step.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+            ].map((feature, index) => (
+              <div key={index} className="bg-card border border-border rounded-xl p-6">
+                <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 rounded-2xl w-16 h-16 flex items-center justify-center mb-6">
+                  <feature.icon className="w-8 h-8" />
                 </div>
-                {index < 2 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                    <ArrowRight className="w-8 h-8 text-muted-foreground" />
-                  </div>
-                )}
+                <h3 className="text-xl font-bold text-foreground mb-3 font-mono">{feature.title}</h3>
+                <p className="text-muted-foreground mb-4">{feature.description}</p>
+                <ul className="space-y-2">
+                  {feature.features.map((item, idx) => (
+                    <li key={idx} className="flex items-center space-x-2 text-sm">
+                      <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                      <span className="text-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
-
-          {/* Exemplo Prático */}
-          <div className="max-w-5xl mx-auto mt-16">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">Practical Example: n8n + NodePY</h3>
-              <p className="text-muted-foreground">
-                See how n8n sends data and NodePY processes it with robust Python
-              </p>
-            </div>
-            
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* n8n Side */}
-              <div className="space-y-4">
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <h4 className="font-semibold text-blue-800 mb-2">🔵 In n8n: HTTP Request Node</h4>
-                  <div className="bg-slate-900 rounded p-3 overflow-x-auto">
-                    <pre className="text-green-400 text-xs">
-{`POST https://webhook.nodepy.com.br/analyze
-{
-  "customers": [
-    {"name": "João", "sales": 15000},
-    {"name": "Maria", "sales": 22000}
-  ]
-}`}
-                    </pre>
-                  </div>
-                </div>
-              </div>
-
-              {/* NodePY Side */}
-              <div className="space-y-4">
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                  <h4 className="font-semibold text-purple-800 mb-2">🟣 In NodePY: Python Processing</h4>
-                  <div className="bg-slate-900 rounded p-3 overflow-x-auto">
-                    <pre className="text-green-400 text-xs">
-{`import pandas as pd
-import numpy as np
-
-# Process with pandas (doesn't exist in n8n!)
-df = pd.DataFrame(data['customers'])
-df['performance'] = df['sales'].apply(
-  lambda x: 'High' if x > 20000 else 'Medium'
-)
-
-# Generate automatic insights
-insights = {
-  "avg_sales": df['sales'].mean(),
-  "top_performer": df.loc[df['sales'].idxmax()]['name']
-}
-
-return {
-  "processed": df.to_dict('records'),
-  "insights": insights
-}`}
-                    </pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="text-center mt-8">
-              <div className="inline-flex items-center space-x-3 bg-green-50 border border-green-200 rounded-lg px-6 py-3">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-                <span className="text-green-800 font-medium">
-                  Result: n8n receives processed data + insights
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-surface">
+      {/* Integration Section */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-slate-900 to-slate-800">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-section mb-6">Why NodePY &gt; n8n Python Node</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Compare what you can do in NodePY vs. n8n limitations
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 font-mono">
+              Works with Your Favorite Tools
+            </h2>
+            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+              NodePY integrates seamlessly with n8n, Zapier, Make, and more
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                icon: Brain,
-                title: 'Advanced Python Environment',
-                description: 'Complete development environment with code templates and optimizations for automation workflows.',
-                features: [
-                  'Pre-built code templates',
-                  'Automatic code optimization',
-                  'Smart error handling',
-                  'Performance monitoring'
-                ]
+                name: 'n8n',
+                description: 'Direct HTTP Request integration',
+                color: 'from-red-500 to-pink-600'
               },
               {
-                icon: Code,
-                title: 'Complete Native Python',
-                description: 'Use all the power of Python: pandas, requests, numpy, sklearn and thousands of libraries.',
-                features: [
-                  'All Python libraries',
-                  'Advanced data manipulation',
-                  'Integrated Machine Learning',
-                  'Unlimited APIs and integrations'
-                ]
+                name: 'Zapier',
+                description: 'Webhook triggers and actions',
+                color: 'from-orange-500 to-yellow-600'
+              },
+              {
+                name: 'Make',
+                description: 'HTTP modules support',
+                color: 'from-purple-500 to-indigo-600'
+              },
+              {
+                name: 'Custom APIs',
+                description: 'REST and GraphQL endpoints',
+                color: 'from-blue-500 to-teal-600'
               }
-            ].map((feature, index) => (
-              <div key={index} className="card-feature">
-                <div className="flex items-center space-x-3 mb-6">
-                  <div className="bg-gradient-primary text-white p-3 rounded-xl">
-                    <feature.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-2xl font-semibold text-foreground">{feature.title}</h3>
+            ].map((integration, index) => (
+              <div key={index} className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-xl p-6 text-center">
+                <div className={`bg-gradient-to-r ${integration.color} text-white p-4 rounded-2xl w-16 h-16 flex items-center justify-center mx-auto mb-4`}>
+                  <Code className="w-8 h-8" />
                 </div>
-                <p className="text-muted-foreground mb-6 leading-relaxed">{feature.description}</p>
-                <div className="space-y-3">
-                  {feature.features.map((item, idx) => (
-                    <div key={idx} className="flex items-center space-x-3">
-                      <CheckCircle className="w-5 h-5 text-success" />
-                      <span className="text-foreground">{item}</span>
-                    </div>
-                  ))}
-                </div>
+                <h3 className="text-lg font-bold text-white mb-2 font-mono">{integration.name}</h3>
+                <p className="text-sm text-blue-100">{integration.description}</p>
               </div>
             ))}
           </div>
@@ -218,53 +217,50 @@ return {
       </section>
 
       {/* Use Cases */}
-      <section className="py-20 bg-background">
+      <section className="py-12 sm:py-16 lg:py-20 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-section mb-6">Real Use Cases</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 font-mono">
+              Real-World Debugging Scenarios
+            </h2>
             <p className="text-xl text-muted-foreground">
-              See practical examples of Python automations
+              See how NodePY helps in common automation challenges
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8">
             {[
               {
-                title: 'Sales Data Analysis',
-                description: 'Analyze sales data with pandas, detect patterns and generate reports',
-                code: 'df.groupby("region").sum().plot(kind="bar")'
+                title: 'Webhook Not Firing',
+                problem: 'Your n8n workflow isn\'t receiving webhooks',
+                solution: 'Use NodePY\'s real-time monitoring to see exactly what data is being received and why triggers might be failing',
+                icon: Target
               },
               {
-                title: 'Email Marketing Automation',
-                description: 'Segment customers and generate personalized email campaigns',
-                code: 'send_emails(segment_customers(data, criteria))'
+                title: 'Data Transformation Issues',
+                problem: 'Complex data processing is breaking your workflow',
+                solution: 'Set breakpoints to inspect data at each step and identify exactly where transformations are failing',
+                icon: Code
               },
               {
-                title: 'Document Processing',
-                description: 'Extract data from PDFs, CSVs and documents with Python libraries',
-                code: 'PyPDF2.extract_text(pdf_file)'
-              },
-              {
-                title: 'API Integration',
-                description: 'Connect with external APIs and process responses automatically',
-                code: 'requests.post(api_url, data=payload)'
-              },
-              {
-                title: 'Data Validation',
-                description: 'Monitor data quality and detect anomalies in datasets',
-                code: 'validate_data(df, rules=validation_rules)'
-              },
-              {
-                title: 'Process Automation',
-                description: 'Automate repetitive tasks and workflow optimizations',
-                code: 'automate_process(data, steps=workflow)'
+                title: 'Performance Problems',
+                problem: 'Your automation is too slow or timing out',
+                solution: 'Analyze execution times, identify bottlenecks, and get optimization suggestions to improve performance',
+                icon: Zap
               }
-            ].map((useCase, index) => (
-              <div key={index} className="card-feature">
-                <h3 className="text-lg font-semibold text-foreground mb-3">{useCase.title}</h3>
-                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{useCase.description}</p>
-                <div className="bg-slate-900 rounded-lg p-3">
-                  <code className="text-green-400 text-sm font-mono">{useCase.code}</code>
+            ].map((scenario, index) => (
+              <div key={index} className="bg-card border border-border rounded-xl p-6">
+                <div className="bg-gradient-to-r from-red-500 to-orange-600 text-white p-3 rounded-xl w-12 h-12 flex items-center justify-center mb-4">
+                  <scenario.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-3 font-mono">{scenario.title}</h3>
+                <div className="mb-4">
+                  <h4 className="text-sm font-semibold text-red-600 mb-1">Problem:</h4>
+                  <p className="text-sm text-muted-foreground">{scenario.problem}</p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-green-600 mb-1">Solution:</h4>
+                  <p className="text-sm text-foreground">{scenario.solution}</p>
                 </div>
               </div>
             ))}
@@ -272,24 +268,28 @@ return {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-hero">
+      {/* Final CTA */}
+      <section className="py-16 sm:py-20 bg-gradient-hero">
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-3xl mx-auto space-y-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
-              Ready to Create with Python?
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight font-mono">
+              Ready to Debug Like a Pro?
             </h2>
             <p className="text-xl text-blue-100">
-              Start for free and discover how Python can supercharge your automations
+              Stop guessing what's wrong with your automations. Start debugging with confidence.
             </p>
             <a
               href={config.AUTH.REGISTER}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-hero text-lg mt-8 inline-block"
+              className="inline-flex items-center space-x-3 bg-white text-primary font-semibold px-8 py-4 rounded-xl text-lg hover:scale-105 transition-all duration-300 font-mono"
             >
-              Try Python Automation for Free
+              <span>Start Free Debugging</span>
+              <ArrowRight className="w-5 h-5" />
             </a>
+            <div className="text-sm text-blue-200 font-mono">
+              250 free executions/month • No credit card required
+            </div>
           </div>
         </div>
       </section>

@@ -11,14 +11,14 @@ const isProduction = import.meta.env.PROD;
 const DEVELOPMENT_CONFIG = {
   APP_BASE_URL: 'http://localhost:3000',
   API_BASE_URL: 'https://app.nodepy.com.br',
-  LOGIN_URL: 'http://200.247.18.122:5000/login',
+  LOGIN_URL: 'http://200.247.18.122:8080/login',
 };
 
 // Configurações para produção
 const PRODUCTION_CONFIG = {
   APP_BASE_URL: 'http://200.247.18.122:3000',
   API_BASE_URL: 'http://200.247.18.122:3000', 
-  LOGIN_URL: 'http://200.247.18.122:5000/login',
+  LOGIN_URL: 'http://200.247.18.122:8080/login',
 };
 
 // Função para obter configurações do ambiente ou usar padrões

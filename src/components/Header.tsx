@@ -47,9 +47,10 @@ const Header = () => {
   }, [location.pathname]);
 
   const navItems = [
-    { name: t('nav.home'), path: '/' },
-    { name: t('nav.python-ai'), path: '/python-automation' },
-    { name: t('nav.pricing'), path: '/pricing' }
+    { name: 'Home', path: '/' },
+    { name: 'Features', path: '/features' },
+    { name: 'Debug Tools', path: '/python-automation' },
+    { name: 'Pricing', path: '/pricing' }
   ];
 
   return (

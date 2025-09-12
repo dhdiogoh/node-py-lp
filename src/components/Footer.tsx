@@ -16,7 +16,7 @@ const Footer = () => {
               <span className="text-2xl font-bold text-gradient">NodePY</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              Transforming workflows with Python and AI.
+              Your copilot for n8n & Zapier automations. Debug faster, build smarter, scale confidently.
             </p>
             <div className="flex items-center space-x-4">
               <a
@@ -62,11 +62,6 @@ const Footer = () => {
           <div className="md:col-span-1">
             <h3 className="font-semibold text-foreground mb-4">Company</h3>
             <ul className="space-y-3">
-              <li>
-                <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
-                  About Us
-                </Link>
-              </li>
               <li>
                 <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Privacy Policy

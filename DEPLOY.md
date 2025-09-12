@@ -11,7 +11,7 @@ Este documento contém todas as instruções para fazer o deploy do NodePY Front
 ```bash
 VITE_APP_BASE_URL=http://200.247.18.122:3000
 VITE_API_BASE_URL=http://200.247.18.122:3000
-VITE_LOGIN_URL=http://200.247.18.122:5000/login
+VITE_LOGIN_URL=http://200.247.18.122:8080/login
 NODE_ENV=production
 PORT=3000
 ```
@@ -68,7 +68,7 @@ docker run -d \
   -e NODE_ENV=production \
   -e VITE_APP_BASE_URL=http://200.247.18.122:3000 \
   -e VITE_API_BASE_URL=http://200.247.18.122:3000 \
-  -e VITE_LOGIN_URL=http://200.247.18.122:5000/login \
+  -e VITE_LOGIN_URL=http://200.247.18.122:8080/login \
   --restart unless-stopped \
   nodepy-frontend
 ```
@@ -233,7 +233,7 @@ Content-Security-Policy: default-src 'self' http: https: data: blob: 'unsafe-inl
 ### URLs Importantes
 
 - 🌐 **Frontend**: http://200.247.18.122:3000
-- 🔑 **Login**: http://200.247.18.122:5000/login
+- 🔑 **Login**: http://200.247.18.122:8080/login
 - ❤️ **Health Check**: http://200.247.18.122:3000/health
 
 ### Em caso de problemas

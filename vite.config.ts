@@ -16,6 +16,18 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          ui: ['@radix-ui/react-slot', 'lucide-react', 'class-variance-authority'],
+        },
+      },
+    },
+  },
   define: {
     // Define variáveis de ambiente que são acessíveis no código
     __DEV__: mode === 'development',

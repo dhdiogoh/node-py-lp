@@ -7,8 +7,8 @@ WORKDIR /app
 # Copiar arquivos de dependências
 COPY package*.json ./
 
-# Instalar dependências
-RUN npm ci --only=production --silent
+# Instalar todas as dependências (incluindo dev para build)
+RUN npm ci --silent
 
 # Copiar código fonte
 COPY . .
@@ -17,7 +17,7 @@ COPY . .
 ENV NODE_ENV=production
 ENV VITE_APP_BASE_URL=http://200.247.18.122:3000
 ENV VITE_API_BASE_URL=http://200.247.18.122:3000
-ENV VITE_LOGIN_URL=http://200.247.18.122:5000/login
+ENV VITE_LOGIN_URL=http://200.247.18.122:8080/login
 
 # Build da aplicação
 RUN npm run build

@@ -9,7 +9,7 @@ Crie um arquivo `.env` na raiz do projeto com o seguinte conteúdo:
 # Configurações de desenvolvimento local
 VITE_APP_BASE_URL=http://localhost:3000
 VITE_API_BASE_URL=https://app.nodepy.com.br
-VITE_LOGIN_URL=http://200.247.18.122:5000/login
+VITE_LOGIN_URL=http://200.247.18.122:8080/login
 NODE_ENV=development
 PORT=8080
 ```
@@ -21,7 +21,7 @@ Crie um arquivo `.env` na raiz do projeto com o seguinte conteúdo:
 # Configurações de produção
 VITE_APP_BASE_URL=http://200.247.18.122:3000
 VITE_API_BASE_URL=http://200.247.18.122:3000
-VITE_LOGIN_URL=http://200.247.18.122:5000/login
+VITE_LOGIN_URL=http://200.247.18.122:8080/login
 NODE_ENV=production
 PORT=3000
 ```
@@ -51,7 +51,7 @@ docker run -d \
   -p 3000:3000 \
   -e VITE_APP_BASE_URL=http://200.247.18.122:3000 \
   -e VITE_API_BASE_URL=http://200.247.18.122:3000 \
-  -e VITE_LOGIN_URL=http://200.247.18.122:5000/login \
+  -e VITE_LOGIN_URL=http://200.247.18.122:8080/login \
   -e NODE_ENV=production \
   nodepy-app
 ```

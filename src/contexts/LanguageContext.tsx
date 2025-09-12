@@ -23,7 +23,7 @@ const translations = {
   en: {
     // Header
     'nav.home': 'Home',
-    'nav.python-ai': 'Python IDE',
+    'nav.python-automation': 'Python Automation',
     'nav.pricing': 'Pricing',
     'nav.login': 'Login',
     'nav.start-free': 'Start Free',
