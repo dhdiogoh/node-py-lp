@@ -44,7 +44,7 @@ const Index = () => {
               {/* Status Badge */}
               <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 sm:px-4 py-2 w-fit mx-auto lg:mx-0">
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse-glow"></div>
-                <span className="text-white text-xs sm:text-sm font-medium">NodePY Online</span>
+                <span className="text-white text-sm font-medium">NodePY Online</span>
               </div>
 
               {/* Main Title */}
@@ -60,7 +60,7 @@ const Index = () => {
                   </span>{' '}
                   Automations
                 </h1>
-                <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                <p className="text-base lg:text-lg xl:text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                   Debug faster, build smarter, and run automations with confidence.
                 </p>
               </div>
@@ -76,8 +76,8 @@ const Index = () => {
                     key={index}
                     className="flex items-center space-x-1 sm:space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg px-2 sm:px-3 lg:px-4 py-2"
                   >
-                    <feature.icon className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400 flex-shrink-0" />
-                    <span className="text-white text-xs sm:text-sm font-medium">{feature.text}</span>
+                    <feature.icon className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <span className="text-white text-sm font-medium">{feature.text}</span>
                   </div>
                 ))}
               </div>
@@ -113,7 +113,7 @@ const Index = () => {
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 sm:mb-4 lg:mb-6 font-mono">
               Why Developers Choose NodePY
             </h2>
-            <p className="text-sm sm:text-base lg:text-xl text-muted-foreground max-w-3xl mx-auto px-2">
+            <p className="text-base lg:text-xl text-muted-foreground max-w-3xl mx-auto px-2 leading-relaxed">
               Built specifically for developers who want to ship automations faster and with confidence
             </p>
           </div>
@@ -154,7 +154,7 @@ const Index = () => {
                   <benefit.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
                 <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-foreground mb-2 sm:mb-3 font-mono">{benefit.title}</h3>
-                <p className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed">{benefit.description}</p>
+                <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">{benefit.description}</p>
               </div>
             ))}
           </div>
@@ -254,7 +254,7 @@ const Index = () => {
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 sm:mb-4 lg:mb-6 font-mono">
               Perfect for Your Team
             </h2>
-            <p className="text-sm sm:text-base lg:text-xl text-muted-foreground max-w-3xl mx-auto px-2">
+            <p className="text-base lg:text-xl text-muted-foreground max-w-3xl mx-auto px-2 leading-relaxed">
               Whether you're scaling operations or building your first automation, NodePY adapts to your needs
             </p>
           </div>
